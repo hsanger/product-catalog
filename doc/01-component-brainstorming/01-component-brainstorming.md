@@ -1,12 +1,10 @@
 # Portfolio Part 1: Component Brainstorming
 
-- **Name**: <!-- TODO: fill with first and last name (e.g., Brutus Buckeye) then delete this comment -->
-- **Dot Number**: <!-- TODO: fill with OSU dot number (e.g., buckeye.17) then delete this comment -->
-- **Due Date**: <!-- TODO: fill with due date and time (e.g., 10/17 @ 3:10 PM EST) then delete this comment -->
+- **Name**: Henry Sanger
+- **Dot Number**: sanger.21
+- **Due Date**: 11/13 @ 3 PM EST
 
 ## Assignment Overview
-
-<!-- TODO: read the assignment overview then delete this comment -->
 
 The overall goal of the portfolio project is to have you design and implement
 your own OSU component. There are no limits to what you choose to design and
@@ -29,8 +27,6 @@ implement.
 
 ## Assignment Checklist
 
-<!-- TODO: browse the checklist then delete this comment -->
-
 To be sure you have completed everything on this assignment, we have littered
 this document with TODO comments. You can browse all of them in VSCode by
 opening the TODOs window from the sidebar. The icon looks like a tree and will
@@ -51,8 +47,6 @@ to the tree diagram (you may remove this one as well):
 ```
 
 ## Assignment Learning Objectives
-
-<!-- TODO: read the assignment learning objectives then delete this comment -->
 
 Without learning objectives, there really is no clear reason why a particular
 assessment or activity exists. Therefore, to be completely transparent, here is
@@ -106,23 +100,17 @@ Below is further rationale/explanation for the rubric items above:
 > brainstorming. Plus it helps us get to know you better! Feel free to share
 > images in this section.
 
-<!-- TODO: briefly talk about your interests then delete this comment.
-Also, protip: you can preview what your response looks like by hitting
-the magnifying glass icon in the upper-right corner or pressing CTRL+K and
-then V. This kind of button combination is called a chord, for whatever
-reason -->
+Coding has been my passion since I was six years old. Among my existing projects are an encyclopedia search engine, EncycloSearch (https://encyclosearch.org), and a 2D battle royale game, Suroi (https://suroi.io). In my free time, I also enjoy working on cars and playing the piano.
+
+As for my career, my goal is to become a full-stack web developer or a game developer. I already have some experience with both. I would love to be an indie game developer, although the market is especially rough for indie developers right now from what I've heard. If I was to develop an indie game, it would likely start as a side project for fun, and being able to turn it into a full-time job would be an unexpected bonus.
 
 ## Assignment
-
-<!-- TODO: read the assignment section then delete this comment -->
 
 As previously stated, you are tasked with brainstorming 3 possible components.
 To aid you in this process, we have provided [some example components][example-components]
 that may help you in your brainstorming. All of these components were made at
 some point by one of your peers, so you should feel confident that you can
 accomplish any of them.
-
-<!-- TODO: browse the list of possible projects then delete this comment -->
 
 There is no requirement that you use any of the components listed above.
 If you want to model something else, go for it! Very common early object
@@ -142,8 +130,6 @@ list-like components that have different ways of manipulating the data. Think
 about different ways you might allow a client to manipulate your component.
 
 ### Example Component
-
-<!-- TODO: review this example component then delete this comment -->
 
 To help you brainstorm a few components, we've provided an example below of a
 component you already know well: NaturalNumber. We highly recommend that you
@@ -211,65 +197,76 @@ will likely refine your design to make your implementation easier to use.
 
 > Please use this section to share your designs.
 
-- Component Design #1: <!-- TODO: give component a name then delete this comment -->
+- Component Design #1: ProductCatalog
   - **Description**:
-    - <!-- TODO: describe your component then delete this comment -->
+    - A component modeling a list of products and their prices, similar to old mail-order catalogs. Product IDs are numeric, increasing by one with each new product, similar to a typical SQL database.
   - **Kernel Methods**:
-    - <!-- TODO: list kernel methods then delete this comment -->
+    - `void add(Product p)`: Adds a new product to the catalog.
+    - `Product remove(int id)`: Removes a product from the catalog by ID and returns it.
+    - `Product get(int id)`: Gets a product from the catalog by ID and returns it, or null if it doesn't exist.
+    - `int size()`: Returns the size of the catalog.
+    - `int maxId()`: Returns the largest ID in the catalog.
+    - `Product removeAny()`: Removes some product from the catalog and returns it.
   - **Secondary Methods**:
-    - <!-- TODO: list secondary methods then delete this comment -->
+    - `boolean has(int id)`: Returns whether the catalog contains a product with the given ID.
+    - `boolean has(Product p)`: Returns whether the catalog contains the given product.
+    - `void remove(Product p)`: Removes a product from the catalog given a Product reference.
+    - `void setPrice(int id, float price)`: Sets the price of the product with the given ID.
+    - `void setName(int id, String name)`: Sets the name of the product with the given ID.
+    - `void setDescription(int id, String description)`: Sets the description of the product with the given ID.
+    - `Product[] search(String query)`: Searches the catalog for products with names and descriptions matching the given query.
   - **Additional Considerations** (*note*: "I don't know" is an acceptable
     answer for each of the following questions):
     - Would this component be mutable? Answer and explain:
-      - <!-- TODO: provide an argument then delete this comment -->
+      - Yes, it would be mutable. Having to recreate the entire catalog every time an item is added, deleted, or updated would be computationally expensive and pointless.
     - Would this component rely on any internal classes (e.g., `Map.Pair`)?
       Answer and explain:
-      - <!-- TODO: provide an argument then delete this comment -->
+      - Yes, a `ProductCatalog.Product` class would be needed to model the products in the catalog. This class would contain `id`, `name`, `description`, `category`, and `price` fields, and associated getters and setters (no setter for `id`).
     - Would this component need any enums or constants (e.g.,
       `Program.Instruction`)? Answer and explain:
-      - <!-- TODO: provide an argument then delete this comment -->
+      - Yes, a `ProductCatalog.Category` enum would be needed to specify the category that each product falls into.
     - Can you implement your secondary methods using your kernel methods?
       Answer, explain, and give at least one example:
-      - <!-- TODO: provide an argument then delete this comment -->
+      - Yes, easily. For example, to implement `remove(Product)`, it's as simple as calling `remove(product.id())`.
 
-- Component Design #2: <!-- TODO: give component a name then delete this comment -->
+- Component Design #2: ProductCatalog Design #2
   - **Description**:
-    - <!-- TODO: describe your component then delete this comment -->
+    - The same as design #1, with some minor API changes
   - **Kernel Methods**:
-    - <!-- TODO: list kernel methods then delete this comment -->
+    - Differences: No `removeAny()` method, no `get(int id)` method, `remove(int id)` is replaced by `remove(Product p)`
   - **Secondary Methods**:
-    - <!-- TODO: list secondary methods then delete this comment -->
+    - Differences: No `remove(Product p)` method, `get(int id)` method is implemented here instead of in the kernel
   - **Additional Considerations** (*note*: "I don't know" is an acceptable
     answer for each of the following questions):
     - Would this component be mutable? Answer and explain:
-      - <!-- TODO: provide an argument then delete this comment -->
+      - No changes from design #1
     - Would this component rely on any internal classes (e.g., `Map.Pair`)?
       Answer and explain:
-      - <!-- TODO: provide an argument then delete this comment -->
+      - No, but there would be an associated class `Product` with the same purpose as `ProductCatalog.Product` described in design #1
     - Would this component need any enums or constants (e.g.,
       `Program.Instruction`)? Answer and explain:
-      - <!-- TODO: provide an argument then delete this comment -->
+      - No changes from design #1
     - Can you implement your secondary methods using your kernel methods?
       Answer, explain, and give at least one example:
-      - <!-- TODO: provide an argument then delete this comment -->
+      - No changes from design #1
 
-- Component Design #3: <!-- TODO: give component a name then delete this comment -->
+- Component Design #3: ProductCatalog #3
   - **Description**:
-    - <!-- TODO: describe your component then delete this comment -->
+    - The same as design #1, with some API changes
   - **Kernel Methods**:
-    - <!-- TODO: list kernel methods then delete this comment -->
+    - Differences: `add(Product p)` changed to `add(int id, Product p)`; `Product removeAny()` changed to `Product removeFirst()`
   - **Secondary Methods**:
-    - <!-- TODO: list secondary methods then delete this comment -->
+    Differences:
   - **Additional Considerations** (*note*: "I don't know" is an acceptable
     answer for each of the following questions):
     - Would this component be mutable? Answer and explain:
-      - <!-- TODO: provide an argument then delete this comment -->
+      - Same as design #1
     - Would this component rely on any internal classes (e.g., `Map.Pair`)?
       Answer and explain:
-      - <!-- TODO: provide an argument then delete this comment -->
+      - Same as design #1
     - Would this component need any enums or constants (e.g.,
       `Program.Instruction`)? Answer and explain:
-      - <!-- TODO: provide an argument then delete this comment -->
+      - Same as design #1
     - Can you implement your secondary methods using your kernel methods?
       Answer, explain, and give at least one example:
       - <!-- TODO: provide an argument then delete this comment -->
