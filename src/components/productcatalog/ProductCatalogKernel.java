@@ -24,6 +24,9 @@ public interface ProductCatalogKernel extends Standard<ProductCatalog> {
         /** Category that this {@code Product} belongs to. */
         private Category category;
 
+        /** Price of this {@code Product}. */
+        private float price;
+
         /**
          * Gets the ID of this {@code Product}.
          *
@@ -95,6 +98,27 @@ public interface ProductCatalogKernel extends Standard<ProductCatalog> {
          */
         public void setCategory(Category category) {
             this.category = category;
+        }
+
+        /**
+         * Gets the price of this {@code Product}.
+         *
+         * @ensures price is the price of the product
+         * @return the price of the product
+         */
+        public float price() {
+            return this.price;
+        }
+
+        /**
+         * Sets the price of this {@code Product}.
+         *
+         * @ensures this.price = price
+         * @param price
+         *            the new price of the product
+         */
+        public void setPrice(float price) {
+            this.price = price;
         }
     }
 
