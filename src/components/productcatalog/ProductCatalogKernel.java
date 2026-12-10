@@ -38,6 +38,16 @@ public interface ProductCatalogKernel extends Standard<ProductCatalog> {
         }
 
         /**
+         * This method should only be used by the implementer.
+         *
+         * @param id
+         *            the new ID of the product
+         */
+        protected void setId(int id) {
+            this.id = id;
+        }
+
+        /**
          * Gets the name of this {@code Product}.
          *
          * @ensures name is the name of the product
@@ -165,6 +175,8 @@ public interface ProductCatalogKernel extends Standard<ProductCatalog> {
     /**
      * Adds a {@code Product} to {@code this}.
      *
+     * @param id
+     *            the ID of the product to add
      * @param p
      *            the product to add
      * @updates p, this
@@ -172,7 +184,7 @@ public interface ProductCatalogKernel extends Standard<ProductCatalog> {
      * @ensures {@code this} contains the supplied {@code Product}; p.id =
      *          this.maxId
      */
-    void add(Product p);
+    void add(int id, Product p);
 
     /**
      * Removes a {@code Product} from {@code this} by ID and returns it.
@@ -217,16 +229,17 @@ public interface ProductCatalogKernel extends Standard<ProductCatalog> {
     int size();
 
     /**
-     * Returns the largest ID that is or was in {@code this}.
+     * Returns the largest ID that is or was in {@code this}, plus one.
      *
-     * @ensures maxId = the largest ID that was ever present in {@code this}
-     * @return the largest seen ID in {@code this}
+     * @ensures maxId = the largest ID that was ever present in {@code this} + 1
+     * @return the largest seen ID in {@code this} + 1
      */
     int maxId();
 
     /**
      * Removes some {@code Product} from {@code this} and returns it.
      *
+     * @requires this.size > 0
      * @ensures removeAny was in {@code this} AND removeAny is no longer in
      *          {@code this}
      * @return the product that was removed

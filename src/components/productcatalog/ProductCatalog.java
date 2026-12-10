@@ -5,6 +5,18 @@ package components.productcatalog;
  */
 public interface ProductCatalog extends ProductCatalogKernel {
     /**
+     * Adds a {@code Product} to {@code this}. Uses the ID provided by
+     * {@code maxId()}.
+     *
+     * @param p
+     *            the product to add
+     * @updates p, this
+     * @ensures {@code this} contains the supplied {@code Product}; p.id =
+     *          this.maxId
+     */
+    void add(Product p);
+
+    /**
      * Returns whether {@code this} contains the given product.
      *
      * @param p

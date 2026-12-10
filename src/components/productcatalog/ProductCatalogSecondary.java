@@ -6,6 +6,21 @@ package components.productcatalog;
  */
 public abstract class ProductCatalogSecondary implements ProductCatalog {
     /**
+     * Adds a {@code Product} to {@code this}. Uses the ID provided by
+     * {@code maxId()}.
+     *
+     * @param p
+     *            the product to add
+     * @updates p, this
+     * @ensures {@code this} contains the supplied {@code Product}; p.id =
+     *          this.maxId
+     */
+    @Override
+    public void add(Product p) {
+        this.add(this.maxId(), p);
+    }
+
+    /**
      * Returns whether {@code this} contains the given product.
      *
      * @param p
@@ -112,12 +127,14 @@ public abstract class ProductCatalogSecondary implements ProductCatalog {
      */
     @Override
     public Product[] search(String query, int n) {
+        String queryLower = query.toLowerCase();
         Product[] search = new Product[n];
         int searchIdx = 0;
         for (int i = 0; i < this.maxId(); i++) {
             if (this.has(i)) {
                 Product p = this.get(i);
-                if (p.name().toLowerCase().contains(query)) {
+                if (p.name().toLowerCase().contains(queryLower)
+                        || p.description().toLowerCase().contains(queryLower)) {
                     search[searchIdx] = p;
                     searchIdx++;
                 }
