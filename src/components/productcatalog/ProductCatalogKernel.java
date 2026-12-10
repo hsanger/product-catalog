@@ -3,13 +3,14 @@ package components.productcatalog;
 import components.standard.Standard;
 
 /**
- * Represents
+ * Represents a catalog of products and their prices, similar to an old
+ * mail-order catalog.
  *
  * @author Henry Sanger
  */
 public interface ProductCatalogKernel extends Standard<ProductCatalog> {
 
-    /** Represents a product in the catalog. */
+    /** Represents a product in {@code this}. */
     class Product {
         /** Unique, numeric ID of this {@code Product}. */
         private int id;
@@ -118,31 +119,93 @@ public interface ProductCatalogKernel extends Standard<ProductCatalog> {
         /** All groceries. */
         GROCERIES,
         /** Medicine, supplements, etc. */
-        HEALTH, HOME, INDUSTRIAL, MOVIES, MUSIC, OFFICE, PET, TOYS
+        HEALTH,
+        /** Items for the home. */
+        HOME,
+        /** Industrial-grade items. */
+        INDUSTRIAL,
+        /** Movies and TV shows. */
+        MOVIES,
+        /** Digital music, CDs, and vinyl. */
+        MUSIC,
+        /** Office supplies. */
+        OFFICE,
+        /** Pet food, toys, etc. */
+        PET,
+        /** Children's toys. */
+        TOYS,
+        /** Anything that doesn't fit in the other categories. */
+        OTHER
     }
 
     /**
-     * Adds a {@code Product} to this {@code ProductCatalog}.
+     * Adds a {@code Product} to {@code this}.
      *
      * @param p
      *            the product to add
-     * @ensures this catalog contains the supplied {@code Product}
+     * @updates p, this
+     * @requires catalog does not contain product p where p.id = id
+     * @ensures {@code this} contains the supplied {@code Product}; p.id =
+     *          this.maxId
      */
     void add(Product p);
 
     /**
-     * Removes a {@code Product} from this {@code ProductCatalog} by ID and returns it.
-     * @param id the ID of the product to remove
-     * @requires this catalog must contain a product with the given ID
-     * @ensures this catalog no longer contains a product with the given ID AND
+     * Removes a {@code Product} from {@code this} by ID and returns it.
+     *
+     * @param id
+     *            the ID of the product to remove
+     * @requires id >= 0, catalog contains product p where p.id = id
+     * @ensures {@code this} no longer contains product p where p.id = id AND
+     *          remove.id = id
      * @return the product with the given ID
      */
-    Product remove(int id)`:
+    Product remove(int id);
 
-    Product get(int id)`: Gets a product from the catalog by ID and returns it, or null if it doesn't exist.
+    /**
+     * Returns whether {@code this} contains a product with the given ID.
+     *
+     * @param id
+     *            the product ID to check
+     * @requires id >= 0
+     * @ensures has = {@code this} contains product p where p.id = id
+     * @return whether {@code this} has a matching product
+     */
+    boolean has(int id);
 
-    int size()`: Returns the size of the catalog.
+    /**
+     * Gets a {@code Product} from {@code this} by ID and returns it.
+     *
+     * @param id
+     *            the ID of the product to get
+     * @requires id >= 0, {@code this} contains product p where p.id = id
+     * @ensures get.id = id
+     * @return the matching product from {@code this}
+     */
+    Product get(int id);
 
-    int maxId()`: Returns the largest ID in the catalog.
-    Product removeAny()`: Removes some product from the catalog and returns it.
+    /**
+     * Returns the number of products in {@code this}.
+     *
+     * @ensures size = the number of products in {@code this}
+     * @return the number of products in {@code this}
+     */
+    int size();
+
+    /**
+     * Returns the largest ID that is or was in {@code this}.
+     *
+     * @ensures maxId = the largest ID that was ever present in {@code this}
+     * @return the largest seen ID in {@code this}
+     */
+    int maxId();
+
+    /**
+     * Removes some {@code Product} from {@code this} and returns it.
+     *
+     * @ensures removeAny was in {@code this} AND removeAny is no longer in
+     *          {@code this}
+     * @return the product that was removed
+     */
+    Product removeAny();
 }

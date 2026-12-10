@@ -5,31 +5,22 @@ package components.productcatalog;
  */
 public interface ProductCatalog extends ProductCatalogKernel {
     /**
-     * Returns whether this {@code ProductCatalog} contains a product with the
-     * given ID.
-     *
-     * @param id
-     *            the product ID to check
-     * @return whether the catalog has a matching product
-     */
-    boolean has(int id);
-
-    /**
-     * Returns whether this {@code ProductCatalog} contains the given product.
+     * Returns whether {@code this} contains the given product.
      *
      * @param p
      *            the product to check
-     * @return whether the catalog has a matching product
+     * @ensures has = {@code this} contains p
+     * @return whether {@code this} has a matching product
      */
     boolean has(Product p);
 
     /**
-     * Removes a product from this {@code ProductCatalog} given a Product
-     * reference.
+     * Removes a product from {@code this} given a Product reference.
      *
      * @param p
      *            the product to remove
-     * @ensures this catalog
+     * @requires {@code this} contains p
+     * @ensures {@code this} no longer contains p
      */
     void remove(Product p);
 
@@ -40,6 +31,8 @@ public interface ProductCatalog extends ProductCatalogKernel {
      *            the ID of the product to alter
      * @param price
      *            the new price to set
+     * @requires {@code this} contains product p where p.id = id
+     * @ensures p.price = price
      */
     void setPrice(int id, float price);
 
@@ -50,6 +43,8 @@ public interface ProductCatalog extends ProductCatalogKernel {
      *            the ID of the product to alter
      * @param name
      *            the new name to set
+     * @requires {@code this} contains product p where p.id = id
+     * @ensures p.name = name
      */
     void setName(int id, String name);
 
@@ -60,19 +55,33 @@ public interface ProductCatalog extends ProductCatalogKernel {
      *            the ID of the product to alter
      * @param description
      *            the new description to set
+     * @requires {@code this} contains product p where p.id = id
+     * @ensures p.description = description
      */
     void setDescription(int id, String description);
 
     /**
-     * Searches the catalog for products with names and descriptions matching
+     * Sets the category of the product with the given ID.
+     *
+     * @param id
+     *            the ID of the product to alter
+     * @param category
+     *            the new category to set
+     * @requires {@code this} contains product p where p.id = id
+     * @ensures p.category = category
+     */
+    void setCategory(int id, Category category);
+
+    /**
+     * Searches {@code this} for products with names and descriptions matching
      * the given query.
      *
      * @param query
      *            the search query
      * @param n
      *            the maximum number of results to return
-     * @ensures the returned array is of size n and contains results matching
-     *          the query
+     * @ensures search.length <= n AND search contains results matching the
+     *          query
      * @return an array of matching products
      */
     Product[] search(String query, int n);
